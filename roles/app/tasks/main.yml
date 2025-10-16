@@ -1,0 +1,39 @@
+---
+# tasks file for roles/app
+
+- name: Install Dependencies
+  apt:
+   name: python3-pip
+   state: present
+
+
+- name: Install flask , psycopg2 and dotenv
+  apt:
+   name: 
+    - python3-flask
+    - python3-psycopg2
+    - python3-dotvenv
+
+- name: Copy application code
+  copy:
+   src: /files/app/
+   dest: /home/ubuntu/app
+   mode: '0755'
+
+- name: Set environment variable
+  copy:
+   dest: /home/ubuntu/app/.env 
+   content: |
+    DB_HOST=localhost
+    DB_USER=myappuser
+    DB_PASS=mysecretpass
+    DB_NAME=myapp 
+
+
+- name: Start flask application
+  shell: |
+   FLASK_APP=/home/ubuntu/app/app.py flask run --host=0.0.0.0 --port-5000 &
+  args:
+   executable: /bin/bash
+
+   

@@ -1,0 +1,18 @@
+---
+all:
+    hosts:
+      common_ec2: 
+        ansible_host: 13.233.159.51
+        ansible_user: ubuntu
+        ansible_host_private_key_file: ubuntuKey01.pem
+
+    children:
+     db:
+      hosts:
+       common_ec2:
+
+     app:
+      hosts:
+       common_ec2:
+
+

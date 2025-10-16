@@ -1,0 +1,25 @@
+---
+ - name: Deploy database server
+   hosts: db
+   become: true
+   roles:
+    - db
+
+
+ - name: Wait for db connect
+   hosts: db
+   become: true
+   tasks:
+    - name: wait for the postresql to listen on port 5432
+      wait_for:
+       port: 5432
+       hosts: 'localhost'
+       time: 60
+
+ - name: Deploy application server
+   hosts: app
+   become: true
+   roles: 
+    - app
+    
+       
